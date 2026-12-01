@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,29 +12,34 @@
   <link rel="stylesheet" href="static/css/style.css">
   <link rel="stylesheet" href="static/css/choose-transportation.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="container">
-    <a class="site-brand" href="index.html" aria-label="Taniti Island Tourism home">
-      <span class="site-logo">Taniti Island</span>
-      <span class="site-tagline">Tourism</span>
-    </a>
-    <nav aria-label="Main navigation">
-      <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="food-dining.html">Food & Dining</a></li>
-        <li><a href="lodging-guide.html">Lodging</a></li>
-        <li><a href="activities-guide.html">Activities</a></li>
-        <li><a href="transportation-guide.html">Transportation</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-      </ul>
-    </nav>
+      <a class="site-brand" href="index.html" aria-label="Taniti Island Tourism home">
+        <span class="site-logo">Taniti Island</span>
+        <span class="site-tagline">Tourism</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="food-dining.html">Food & Dining</a></li>
+          <li><a href="lodging-guide.html">Lodging</a></li>
+          <li><a href="activities-guide.html">Activities</a></li>
+          <li><a href="transportation-guide.html">Transportation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main id="main-content" class="container">
-    <header class="section"><p class="section-description">Step 4 of 7 &bull; Plan your visit</p><h1 class="section-title">Island transportation</h1></header>
+    <header class="section">
+      <p class="section-description">Step 4 of 7 &bull; Plan your visit</p>
+      <h1 class="section-title">Island transportation</h1>
+    </header>
     <details class="filter-menu">
       <summary class="btn btn-outline">Filter transportation</summary>
       <div class="filter-menu-panel">
@@ -56,38 +62,72 @@
       </div>
     </details>
     <ol aria-label="Booking progress">
-      <li><a href="plan-trip.html">Plan your trip</a></li><li>Choose lodging</li><li>Choose activities</li><li aria-current="step">Island transportation</li><li>Review itinerary</li><li>Traveler and payment</li><li>Booking confirmed</li>
+      <li><a href="plan-trip.html">Plan your trip</a></li>
+      <li><a href="choose-lodging.html">Choose lodging</a></li>
+      <li><a href="choose-activities.html">Choose activities</a></li>
+      <li aria-current="step">Island transportation</li>
+      <li><a href="review-itinerary.html">Review itinerary</a></li>
+      <li><a href="traveler-payment.html">Traveler and payment</a></li>
+      <li>Booking confirmed</li>
     </ol>
-    <section class="section" aria-labelledby="selection-heading"><h2 class="section-title" id="selection-heading">Choose how to get around</h2><p class="section-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <section class="section" aria-labelledby="selection-heading">
+      <h2 class="section-title" id="selection-heading">Choose how to get around</h2>
+      <p class="section-description">Compare cost, convenience, and flexibility. Buses are public and affordable;
+        rentals offer the most independence.</p>
       <form action="review-itinerary.html" method="get">
-        <fieldset><legend>Available transportation</legend>
-        <div class="card-grid">
-        <article class="card">
-          <img class="card-image" src="images/transportation-1-placeholder.jpg" alt="">
-          <div class="card-content">
-            <h3 class="card-title">Transport option 1</h3>
-            <p class="card-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            <label><input type="radio" name="transportation" value="option-1"> Select transport option 1</label>
+        <fieldset>
+          <legend>Available transportation</legend>
+          <div class="card-grid">
+            <article class="card">
+              <img class="card-image"
+                src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80"
+                alt="Rental car parked near an island road">
+              <div class="card-content">
+                <h3 class="card-title">Rental vehicle</h3>
+                <p class="card-description">Maximum flexibility for beaches and the volcano. Fuel and insurance are not
+                  included.</p>
+                <div class="card-meta"><span>Unlimited stops</span><span class="price">$75/day</span></div>
+                <label><input type="radio" name="transportation" value="rental-car"> Select rental vehicle</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80"
+                alt="Taxi on a road">
+              <div class="card-content">
+                <h3 class="card-title">Taxi</h3>
+                <p class="card-description">Door-to-door service available throughout the island. Convenient for short
+                  and evening trips.</p>
+                <div class="card-meta"><span>On demand</span><span class="price">$25 average trip</span></div>
+                <label><input type="radio" name="transportation" value="taxi"> Select taxi</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="https://images.unsplash.com/photo-1520975954732-35dd2229963a?auto=format&fit=crop&w=900&q=80"
+                alt="Bicycle on a coastal path">
+              <div class="card-content">
+                <h3 class="card-title">Bicycle rental</h3>
+                <p class="card-description">An affordable way to explore nearby beaches and city areas. Helmet and lock
+                  are included.</p>
+                <div class="card-meta"><span>Short distances</span><span class="price">$18/day</span></div>
+                <label><input type="radio" name="transportation" value="bicycle"> Select bicycle</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80"
+                alt="Public bus traveling on an island road">
+              <div class="card-content">
+                <h3 class="card-title">Public bus</h3>
+                <p class="card-description">The most affordable option for Taniti City and Merriton Bay. Runs from 5:00
+                  AM until 11:00 PM.</p>
+                <div class="card-meta"><span>Fixed routes</span><span class="price">$3/ride</span></div>
+                <label><input type="radio" name="transportation" value="public-bus"> Select public bus</label>
+              </div>
+            </article>
           </div>
-        </article>
-        <article class="card">
-          <img class="card-image" src="images/transportation-2-placeholder.jpg" alt="">
-          <div class="card-content">
-            <h3 class="card-title">Transport option 2</h3>
-            <p class="card-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            <label><input type="radio" name="transportation" value="option-2"> Select transport option 2</label>
-          </div>
-        </article>
-        <article class="card">
-          <img class="card-image" src="images/transportation-3-placeholder.jpg" alt="">
-          <div class="card-content">
-            <h3 class="card-title">Transport option 3</h3>
-            <p class="card-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            <label><input type="radio" name="transportation" value="option-3"> Select transport option 3</label>
-          </div>
-        </article>
-        </div>
-        <label><input type="radio" name="transportation" value="own"> Arrange my own transportation</label>
+          <label><input type="radio" name="transportation" value="own"> Arrange my own transportation</label>
         </fieldset>
         <div class="action-buttons">
           <a class="btn btn-outline" href="choose-activities.html">&larr; Back to activities</a>
@@ -99,15 +139,16 @@
 
   <footer class="footer">
     <div class="container">
-    <p>&copy; <span>Taniti Island Tourism</span></p>
-    <nav aria-label="Footer navigation">
-      <ul class="footer-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="faq.html">Frequently asked questions</a></li>
-      </ul>
-    </nav>
+      <p>&copy; <span>Taniti Island Tourism</span></p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
   <script src="static/js/script.js"></script>
 </body>
+
 </html>

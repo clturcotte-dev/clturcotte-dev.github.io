@@ -38,8 +38,8 @@
       <h1 class="section-title">Plan your trip</h1>
     </header>
     <ol aria-label="Booking progress">
-      <li aria-current="step">Plan your trip</li><li>Choose lodging</li><li>Choose activities</li>
-      <li>Island transportation</li><li>Review itinerary</li><li>Traveler and payment</li><li>Booking confirmed</li>
+      <li aria-current="step">Plan your trip</li><li><a href="choose-lodging.html">Choose lodging</a></li><li><a href="choose-activities.html">Choose activities</a></li>
+      <li><a href="choose-transportation.html">Island transportation</a></li><li><a href="review-itinerary.html">Review itinerary</a></li><li><a href="traveler-payment.html">Traveler and payment</a></li><li>Booking confirmed</li>
     </ol>
     <section class="section" aria-labelledby="trip-details-heading">
       <h2 class="section-title" id="trip-details-heading">Trip details</h2>
@@ -57,6 +57,12 @@
           <select class="form-control" id="travelers" name="travelers"><option value="">Select guests</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
           <label for="rooms">Rooms</label>
           <select class="form-control" id="rooms" name="rooms"><option value="">Select rooms</option><option>1</option><option>2</option><option>3</option></select>
+        </fieldset>
+        <fieldset class="form-group">
+          <legend>Trip budget</legend>
+          <label for="trip-budget">Total budget (USD)</label>
+          <input class="form-control" id="trip-budget" name="budget" type="number" min="0" step="100" inputmode="decimal" placeholder="e.g. 2,500">
+          <p>Set a total budget for lodging, activities, and other trip costs. Budget won't affect options yet.</p>
         </fieldset>
       </form>
       <div class="action-buttons">

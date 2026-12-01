@@ -98,6 +98,56 @@ form legend {
     margin-bottom: 1.5rem;
 }
 
+/* Center island guide content and keep it comfortably inset on small screens. */
+.island-info-page {
+    max-width: 960px;
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
+}
+.island-info-page > .section:not(.page-navigation) {
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+.island-info-page > .section:not(.page-navigation) > ul {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.5rem;
+    padding-inline-start: 1.25rem;
+    text-align: left;
+}
+.island-info-page > .section > .card,
+.island-info-page > .section > .card-image {
+    width: 100%;
+    max-width: 640px;
+    margin: 1rem auto;
+}
+.island-info-page > .section > .card-image { border-radius: var(--radius-md); }
+.island-info-page > .btn {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto;
+}
+.island-info-page details {
+    max-width: 760px;
+    margin: .75rem auto;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+}
+.island-info-page details summary { font-weight: 600; cursor: pointer; }
+.island-info-page details p { margin-top: .75rem; }
+.island-info-content {
+    max-width: 760px;
+    text-align: center;
+}
+.island-info-content > .section-description { margin-inline: auto; }
+.island-info-content .button-links {
+    max-width: 640px;
+    margin-inline: auto;
+}
+
 /* Header styles */
 .site-header {
     position: relative;
@@ -134,6 +184,10 @@ form legend {
 .nav-links a { font-weight: 600; }
 .nav-links a:hover,
 .nav-links a[aria-current="page"] { color: var(--primary); }
+
+details ul li {
+    list-style: none;
+}
 
 /* Navigation */
 .hamburger {
@@ -357,6 +411,55 @@ form .btn {
 }
 
 .badge-featured { background: rgba(244,198,106,.3); color: #795512; }
+
+/* Booking progress */
+main > ol[aria-label="Booking progress"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+}
+main > ol[aria-label="Booking progress"] li {
+    padding: .55rem .7rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: .78rem;
+}
+main > ol[aria-label="Booking progress"] li[aria-current="step"] {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+}
+main > ol[aria-label="Booking progress"] a { text-decoration: underline; }
+
+.budget-status,
+.price-summary {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+}
+.price-summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: .35rem 0;
+}
+.price-summary .price-total {
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border);
+    font-size: 1.1rem;
+}
+.budget-status { margin-top: 1rem; border-left: 4px solid var(--secondary); }
+
+@media (min-width: 700px) {
+    main > ol[aria-label="Booking progress"] {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
 
 /* User Profile / Account */
 .profile-panel { background: var(--surface); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
