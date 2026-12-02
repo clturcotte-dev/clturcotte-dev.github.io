@@ -21,6 +21,13 @@
     align-items: flex-end;
     gap: .5rem;
 }
+.itinerary-item .card-image {
+    width: 140px;
+    height: 90px;
+    margin-bottom: .75rem;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
 
 @media (max-width: 599px) {
     .itinerary-item { flex-direction: column; }
