@@ -103,6 +103,23 @@ form legend {
     max-width: 960px;
     padding-inline: clamp(1.25rem, 5vw, 2rem);
 }
+.island-info-page,
+.island-info-content {
+    color: var(--text-primary);
+}
+.island-info-page .section-description,
+.island-info-page .card-description,
+.island-info-content .section-description,
+.island-info-content .fact-card p {
+    color: var(--text-secondary);
+}
+.island-info-page .section-title,
+.island-info-page h3,
+.island-info-content .section-title,
+.island-info-content h3 {
+    color: var(--text-primary);
+}
+.island-info-page > .hero { color: var(--surface); }
 .island-info-page > .section:not(.page-navigation) {
     max-width: 760px;
     margin-inline: auto;
