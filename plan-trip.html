@@ -55,9 +55,9 @@
         <fieldset class="form-group">
           <legend>Travel dates</legend>
           <label for="arrival-date">Arrival date</label>
-          <input class="form-control" id="arrival-date" name="arrival-date" type="date">
+          <input class="form-control" id="arrival-date" name="arrival-date" type="date" value="2026-10-14" required>
           <label for="departure-date">Departure date</label>
-          <input class="form-control" id="departure-date" name="departure-date" type="date">
+          <input class="form-control" id="departure-date" name="departure-date" type="date" value="2026-10-18" required>
         </fieldset>
         <fieldset class="form-group">
           <legend>Travelers and rooms</legend>
@@ -65,14 +65,14 @@
           <select class="form-control" id="travelers" name="travelers">
             <option value="">Select guests</option>
             <option>1</option>
-            <option>2</option>
+            <option selected>2</option>
             <option>3</option>
             <option>4</option>
           </select>
           <label for="rooms">Rooms</label>
           <select class="form-control" id="rooms" name="rooms">
             <option value="">Select rooms</option>
-            <option>1</option>
+            <option selected>1</option>
             <option>2</option>
             <option>3</option>
           </select>
@@ -81,8 +81,8 @@
           <legend>Trip budget</legend>
           <label for="trip-budget">Total budget (USD)</label>
           <input class="form-control" id="trip-budget" name="budget" type="number" min="0" step="100"
-            inputmode="decimal" placeholder="e.g. 2,500">
-          <p>Set a total budget for lodging, activities, and other trip costs. Budget won't affect options yet.</p>
+            inputmode="decimal" placeholder="e.g. 2,500" value="2000" required>
+          <p>Set a total budget for lodging, activities, transportation, taxes, and fees.</p>
         </fieldset>
       </form>
       <div class="action-buttons">
