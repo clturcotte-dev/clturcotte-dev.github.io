@@ -33,11 +33,11 @@ const activityCatalog = {
 };
 
 const transportationCatalog = {
-    "rental-car": { name: "Rental vehicle", daily: 75, rating: "4.6/5", detail: "Fuel and insurance are additional" },
-    "taxi": { name: "Taxi", daily: 100, rating: "4.5/5", detail: "Estimated 4 trips at $25 each" },
-    "bicycle": { name: "Bicycle rental", daily: 18, rating: "4.7/5", detail: "Helmet and lock included" },
-    "public-bus": { name: "Public bus", daily: 24, rating: "4.4/5", detail: "Estimated 8 rides at $3 each" },
-    "own": { name: "Own transportation", daily: 0, rating: "", detail: "No booking cost; confirm route and parking" }
+    "rental-car": { name: "Rental vehicle", daily: 75, tripFixed: false, rating: "4.6/5", detail: "Fuel and insurance are additional" },
+    "taxi": { name: "Taxi", daily: 100, tripFixed: true, rating: "4.5/5", detail: "Estimated 4 trips at $25 each" },
+    "bicycle": { name: "Bicycle rental", daily: 18, tripFixed: false, rating: "4.7/5", detail: "Helmet and lock included" },
+    "public-bus": { name: "Public bus", daily: 24, tripFixed: true, rating: "4.4/5", detail: "Estimated 8 rides at $3 each" },
+    "own": { name: "Own transportation", daily: 0, tripFixed: true, rating: "", detail: "No booking cost; confirm route and parking" }
 };
 
 function loadTrip() {
@@ -86,7 +86,7 @@ function estimate(trip) {
     if (activityItems.length === 3) activityTotal *= 0.9;
 
     const transport = transportationCatalog[trip.transportation] || transportationCatalog["bicycle"];
-    const transportTotal = transport.daily * nights;
+    const transportTotal = transport.tripFixed ? transport.daily : transport.daily * nights;
     const cleaningFee = lodgingCatalog["rainforest-bungalow"] === lodging ? 25 : 0;
     const fees = 152 + cleaningFee;
     return {
@@ -112,6 +112,17 @@ if (lodgingForm) {
     lodgingForm.querySelectorAll('input[name="lodging"]').forEach(input => {
         if (input.value === trip.lodging) input.checked = true;
     });
+    const updateCardPrices = () => {
+        lodgingForm.querySelectorAll('input[name="lodging"]').forEach(input => {
+            const lodging = lodgingCatalog[input.value];
+            if (!lodging) return;
+            const price = input.closest(".card")?.querySelector(".price");
+            if (price) {
+                price.textContent = `${currency(lodging.nightly)}/night · ${currency(lodging.nightly * costs.nights)} / ${costs.nights} nights`;
+            }
+        });
+    };
+    updateCardPrices();
     lodgingForm.addEventListener("submit", () => {
         const selected = lodgingForm.querySelector('input[name="lodging"]:checked');
         if (selected) trip.lodging = selected.value;
@@ -128,6 +139,7 @@ if (lodgingForm) {
         estimateBox.textContent = `Est. ${live.nights}-night stay: ${currency(live.lodgingTotal)} · Estimated trip total: ${currency(live.total)}`;
     };
     lodgingForm.addEventListener("change", update);
+    updateCardPrices();
     update();
 }
 
@@ -136,6 +148,17 @@ if (activityForm) {
     activityForm.querySelectorAll('input[name="activities"]').forEach(input => {
         input.checked = trip.activities.includes(input.value);
     });
+    const updateCardPrices = () => {
+        activityForm.querySelectorAll('input[name="activities"]').forEach(input => {
+            const activity = activityCatalog[input.value];
+            if (!activity) return;
+            const price = input.closest(".card")?.querySelector(".price");
+            if (price) {
+                price.textContent = `${currency(activity.price)}/person · ${currency(activity.price * trip.travelers)} for ${trip.travelers}`;
+            }
+        });
+    };
+    updateCardPrices();
     const estimateBox = document.createElement("p");
     estimateBox.className = "budget-status";
     activityForm.append(estimateBox);
@@ -147,6 +170,7 @@ if (activityForm) {
     };
     activityForm.addEventListener("change", update);
     activityForm.addEventListener("submit", update);
+    activityForm.addEventListener("change", updateCardPrices);
     update();
 }
 
@@ -155,6 +179,20 @@ if (transportationForm) {
     transportationForm.querySelectorAll('input[name="transportation"]').forEach(input => {
         if (input.value === trip.transportation) input.checked = true;
     });
+    const updateCardPrices = () => {
+        transportationForm.querySelectorAll('input[name="transportation"]').forEach(input => {
+            const transportation = transportationCatalog[input.value];
+            if (!transportation) return;
+            const price = input.closest(".card")?.querySelector(".price");
+            if (!price) return;
+            if (transportation.tripFixed) {
+                price.textContent = `${currency(transportation.daily)} estimated total`;
+            } else {
+                price.textContent = `${currency(transportation.daily)}/day · ${currency(transportation.daily * costs.nights)} for ${costs.nights} days`;
+            }
+        });
+    };
+    updateCardPrices();
     const estimateBox = document.createElement("p");
     estimateBox.className = "budget-status";
     transportationForm.append(estimateBox);
@@ -167,6 +205,7 @@ if (transportationForm) {
     };
     transportationForm.addEventListener("change", update);
     transportationForm.addEventListener("submit", update);
+    updateCardPrices();
     update();
 }
 
@@ -224,9 +263,9 @@ if (reviewPage) {
 
     const lodgingText = reviewPage.querySelector(".itinerary-item:nth-of-type(1)");
     if (lodgingText) {
-        lodgingText.querySelector("h3").textContent = lodging.name;
+        lodgingText.querySelector("h3").textContent = "Lodging";
         lodgingText.querySelector("p").textContent =
-            `${lodging.location} · ${costs.nights} nights · ${currency(lodging.nightly)}/night`;
+            `${lodging.name} · ${lodging.location} · ${costs.nights} nights · ${currency(lodging.nightly)}/night`;
         lodgingText.querySelector("strong").textContent = currency(costs.lodgingTotal);
     }
 
@@ -245,9 +284,11 @@ if (reviewPage) {
 
     const transportText = reviewPage.querySelector(".itinerary-item:nth-of-type(3)");
     if (transportText) {
-        transportText.querySelector("h3").textContent = transport.name;
+        transportText.querySelector("h3").textContent = "Transportation";
         transportText.querySelector("p").textContent =
-            transport.daily ? `${costs.nights} days · ${currency(transport.daily)}/day · ${transport.detail}` : transport.detail;
+            transport.tripFixed
+                ? `${transport.name} · estimated trip total · ${currency(costs.transportTotal)} · ${transport.detail}`
+                : `${transport.name} · ${costs.nights} days · ${currency(transport.daily)}/day · ${transport.detail}`;
         transportText.querySelector("strong").textContent = currency(costs.transportTotal);
     }
 
@@ -284,7 +325,8 @@ if (paymentForm) {
         const rows = summary.querySelectorAll("p");
         if (rows[0]) rows[0].innerHTML = `<span>Lodging — ${costs.nights} nights</span><strong>${currency(costs.lodgingTotal)}</strong>`;
         if (rows[1]) rows[1].innerHTML = `<span>Activities — ${trip.travelers} travelers</span><strong>${currency(costs.activityTotal)}</strong>`;
-        if (rows[2]) rows[2].innerHTML = `<span>${transportationCatalog[trip.transportation]?.name || "Transportation"} — ${costs.nights} days</span><strong>${currency(costs.transportTotal)}</strong>`;
+        const transport = transportationCatalog[trip.transportation] || transportationCatalog["bicycle"];
+        if (rows[2]) rows[2].innerHTML = `<span>${transport.name}${transport.tripFixed ? " — estimated trip total" : ` — ${costs.nights} days`}</span><strong>${currency(costs.transportTotal)}</strong>`;
         if (rows[3]) rows[3].innerHTML = `<span>Local taxes</span><strong>$120</strong>`;
         const cleaningFee = trip.lodging === "rainforest-bungalow" ? 25 : 0;
         if (rows[4]) rows[4].innerHTML = `<span>Booking fee${cleaningFee ? " + cleaning fee" : ""}</span><strong>${currency(32 + cleaningFee)}</strong>`;
