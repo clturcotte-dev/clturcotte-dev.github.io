@@ -1,7 +1,7 @@
 /* Lodging hero and featured card */
 .hero {
-    min-height: 450px;
-    padding: 4rem 1rem;
+    min-height: 220px;
+    padding: 3rem 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -16,7 +16,7 @@
 .hero-content { max-width: 650px; }
 
 .hero h1 {
-    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-size: clamp(2rem, 5vw, 3rem);
     line-height: 1.15;
     margin-bottom: 1rem;
 }
@@ -38,5 +38,5 @@
 .card-description { color: var(--text-secondary); font-size: .9rem; }
 
 @media (min-width: 900px) {
-    .hero { min-height: 550px; border-radius: var(--radius-lg); margin: 1rem; }
+    .hero { min-height: 260px; border-radius: var(--radius-lg); margin: 1rem; }
 }
