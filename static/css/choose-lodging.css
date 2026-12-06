@@ -15,6 +15,46 @@
 .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
 .card-description { color: var(--text-secondary); font-size: .9rem; }
 
+.accommodation-details {
+    margin-top: 1rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border);
+}
+
+.accommodation-details summary {
+    color: var(--primary-dark);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.accommodation-details-content {
+    margin-top: .75rem;
+    font-size: .85rem;
+}
+
+.accommodation-details h4 {
+    margin: .75rem 0 .35rem;
+    font-size: .9rem;
+}
+
+.accommodation-price-list > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .75rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.accommodation-price-list dt { color: var(--text-secondary); }
+.accommodation-price-list dd { font-weight: 600; text-align: right; }
+.accommodation-price-list .lodging-rate-description { font-size: .78rem; font-weight: 400; }
+.accommodation-price-list .accommodation-subtotal dt,
+.accommodation-price-list .accommodation-subtotal dd { color: var(--text-primary); font-weight: 700; }
+
+.accommodation-fee-note { margin: .75rem 0; color: var(--text-secondary); }
+.accommodation-policy-list { margin: .35rem 0 0; padding-left: 1.1rem; }
+.accommodation-policy-list li + li { margin-top: .35rem; }
+
 @media (min-width: 600px) {
     .card-grid { grid-template-columns: repeat(2, 1fr); }
 }

@@ -37,6 +37,41 @@
 .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
 .card-description { color: var(--text-secondary); font-size: .9rem; }
 
+.lodging-cost-disclaimer {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    text-align: left;
+}
+
+.lodging-option-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    text-align: left;
+}
+
+.lodging-option-grid .card-image { height: 160px; }
+.lodging-option-grid .card-content { padding: 1rem; }
+
+.lodging-price {
+    margin: .75rem 0;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.lodging-price span {
+    display: block;
+    font-size: .9rem;
+}
+
+@media (min-width: 700px) {
+    .lodging-option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (min-width: 900px) {
     .hero { min-height: 260px; border-radius: var(--radius-lg); margin: 1rem; }
+    .lodging-option-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
