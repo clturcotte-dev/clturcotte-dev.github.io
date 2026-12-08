@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Taniti Island and plan your visit.">
+  <title>Island transportation | Taniti Island Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/choose-transportation.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-brand" href="index.html" aria-label="Taniti Island Tourism home">
+        <span class="site-logo">Taniti Island</span>
+        <span class="site-tagline">Tourism</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="food-dining.html">Food & Dining</a></li>
+          <li><a href="lodging-guide.html">Lodging</a></li>
+          <li><a href="activities-guide.html">Activities</a></li>
+          <li><a href="transportation-guide.html">Transportation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <header class="section">
+      <p class="section-description">Step 4 of 8 &bull; Plan your visit</p>
+      <h1 class="section-title">Island transportation</h1>
+    </header>
+    <details class="filter-menu">
+      <summary class="btn btn-outline">Filter transportation</summary>
+      <div class="filter-menu-panel">
+        <h2>Filter transportation</h2>
+        <fieldset>
+          <legend>Transportation type</legend>
+          <label><input type="checkbox"> Rental car</label>
+          <label><input type="checkbox"> Shuttle or taxi</label>
+          <label><input type="checkbox"> Bicycle</label>
+          <label><input type="checkbox"> Arrange my own</label>
+        </fieldset>
+        <label for="transport-price-filter">Price</label>
+        <select id="transport-price-filter">
+          <option>Any price</option>
+          <option>Free</option>
+          <option>Under $50</option>
+          <option>$50 or more</option>
+        </select>
+        <p class="filter-menu-note">Filter choices won't change results yet.</p>
+      </div>
+    </details>
+    <ol aria-label="Booking progress">
+      <li><a href="plan-trip.html">Plan your trip</a></li>
+      <li><a href="choose-lodging.html">Choose lodging</a></li>
+      <li><a href="choose-activities.html">Choose activities</a></li>
+      <li aria-current="step">Island transportation</li>
+      <li><a href="choose-dining.html">Choose dining</a></li>
+      <li><a href="review-itinerary.html">Review itinerary</a></li>
+      <li><a href="traveler-payment.html">Traveler and payment</a></li>
+      <li>Booking confirmed</li>
+    </ol>
+    <section class="section" aria-labelledby="selection-heading">
+      <h2 class="section-title" id="selection-heading">Choose how to get around</h2>
+      <p class="section-description">Compare cost, convenience, and flexibility. Buses are public and affordable;
+        rentals offer the most independence.</p>
+      <p class="budget-status"><strong>Cruise arrival:</strong> The public bus and taxi meet travelers at Yellow Leaf Bay cruise port; bike rentals are available near Merriton Bay.</p>
+      <form action="choose-dining.html" method="get">
+        <fieldset>
+          <legend>Available transportation</legend>
+          <div class="card-grid">
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1549317661-bd32c8ce0db2.jpg"
+                alt="Rental car parked near an island road">
+              <div class="card-content">
+                <h3 class="card-title">Rental vehicle</h3>
+                <p class="card-description">Maximum flexibility for beaches and the volcano. Fuel and insurance are not
+                  included.</p>
+                <div class="card-meta"><span>Unlimited stops</span><span class="price">$75/day</span></div>
+                <label><input type="radio" name="transportation" value="rental-car" required> Select rental vehicle</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1449965408869-eaa3f722e40d.jpg"
+                alt="Taxi on a road">
+              <div class="card-content">
+                <h3 class="card-title">Taxi</h3>
+                <p class="card-description">Door-to-door service available throughout the island. Convenient for short
+                  and evening trips.</p>
+                <div class="card-meta"><span>On demand</span><span class="price">$25 average trip</span></div>
+                <label><input type="radio" name="transportation" value="taxi"> Select taxi</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1507035895480-2b3156c31fc8.jpg"
+                alt="Bicycle parked beside an island travel route">
+              <div class="card-content">
+                <h3 class="card-title">Bicycle rental</h3>
+                <p class="card-description">An affordable way to explore nearby beaches and city areas. Helmet and lock
+                  are included.</p>
+                <div class="card-meta"><span>Short distances</span><span class="price">$18/day</span></div>
+                <label><input type="radio" name="transportation" value="bicycle"> Select bicycle</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1544620347-c4fd4a3d5957.jpg"
+                alt="Public bus traveling on an island road">
+              <div class="card-content">
+                <h3 class="card-title">Public bus</h3>
+                <p class="card-description">The most affordable option for Taniti City and Merriton Bay. Runs from 5:00
+                  AM until 11:00 PM.</p>
+                <div class="card-meta"><span>Fixed routes</span><span class="price">$3/ride</span></div>
+                <label><input type="radio" name="transportation" value="public-bus"> Select public bus</label>
+              </div>
+            </article>
+          </div>
+          <label><input type="radio" name="transportation" value="own"> Arrange my own transportation</label>
+        </fieldset>
+        <div class="action-buttons">
+          <a class="btn btn-outline" href="choose-activities.html">&larr; Back to activities</a>
+          <button class="btn btn-primary" type="submit">Continue to dining &rarr;</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span>Taniti Island Tourism</span></p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="static/js/script.js"></script>
+</body>
+
+</html>

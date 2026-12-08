@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Taniti Island and plan your visit.">
+  <title>Choose lodging | Taniti Island Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/choose-lodging.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-brand" href="index.html" aria-label="Taniti Island Tourism home">
+        <span class="site-logo">Taniti Island</span>
+        <span class="site-tagline">Tourism</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="food-dining.html">Food & Dining</a></li>
+          <li><a href="lodging-guide.html">Lodging</a></li>
+          <li><a href="activities-guide.html">Activities</a></li>
+          <li><a href="transportation-guide.html">Transportation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <header class="section">
+      <p class="section-description">Step 2 of 8 &bull; Plan your visit</p>
+      <h1 class="section-title">Choose lodging</h1>
+    </header>
+    <details class="filter-menu">
+      <summary class="btn btn-outline">Filter lodging</summary>
+      <div class="filter-menu-panel">
+        <h2>Filter lodging</h2>
+        <fieldset>
+          <legend>Accommodation type</legend>
+          <label><input type="checkbox"> Hotel</label>
+          <label><input type="checkbox"> Resort</label>
+          <label><input type="checkbox"> Vacation rental</label>
+        </fieldset>
+        <label for="lodging-price-filter">Price per night</label>
+        <select id="lodging-price-filter">
+          <option>Any price</option>
+          <option>Under $150</option>
+          <option>$150-$300</option>
+          <option>Over $300</option>
+        </select>
+        <p class="filter-menu-note">Filter choices won't change results yet.</p>
+      </div>
+    </details>
+    <ol aria-label="Booking progress">
+      <li><a href="plan-trip.html">Plan your trip</a></li>
+      <li aria-current="step">Choose lodging</li>
+      <li><a href="choose-activities.html">Choose activities</a></li>
+      <li><a href="choose-transportation.html">Island transportation</a></li>
+      <li><a href="choose-dining.html">Choose dining</a></li>
+      <li><a href="review-itinerary.html">Review itinerary</a></li>
+      <li><a href="traveler-payment.html">Traveler and payment</a></li>
+      <li>Booking confirmed</li>
+    </ol>
+    <section class="section" aria-labelledby="selection-heading">
+      <h2 class="section-title" id="selection-heading">Select a place to stay</h2>
+      <p class="section-description">Compare estimated nightly prices, location, amenities, and availability. Open each
+        listing's pricing and policies for an itemized breakdown and booking details. Final taxes and fees are shown
+        before payment.</p>
+      <form action="choose-activities.html" method="get">
+        <fieldset>
+          <legend>Available lodging</legend>
+          <div class="card-grid">
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1566073771259-6a8506099945.jpg"
+                alt="Oceanfront resort pool">
+              <div class="card-content">
+                <h3 class="card-title">Merriton Bay Resort</h3>
+                <p class="card-description">Resort suite near restaurants and shopping. Includes breakfast, pool, Wi-Fi,
+                  and airport transfer.</p>
+                <div class="card-meta"><span>Yellow Leaf Bay · 4.8/5 guest rating</span><span class="price">$240/night · $960/4 nights</span></div>
+                <p class="card-description"><strong>Included:</strong> Breakfast, pool, Wi-Fi, airport transfer. <strong>Fees:</strong> $0 resort fee.</p>
+                <span class="badge badge-featured">Most amenities</span>
+                <details class="accommodation-details">
+                  <summary>Itemized pricing &amp; policies</summary>
+                  <div class="accommodation-details-content">
+                    <h4>Estimated price breakdown (USD)</h4>
+                    <dl class="accommodation-price-list">
+                      <div><dt>Room rate</dt><dd class="lodging-rate-description">$240/night × 4 nights × 1 room</dd></div>
+                      <div><dt>Room subtotal</dt><dd class="lodging-room-total">$960</dd></div>
+                      <div><dt>Resort fee</dt><dd>$0</dd></div>
+                      <div class="accommodation-subtotal"><dt>Stay subtotal</dt><dd class="lodging-stay-total">$960</dd></div>
+                      <div><dt>Local taxes (sample trip estimate)</dt><dd>$120</dd></div>
+                      <div><dt>Booking fee (sample trip estimate)</dt><dd>$32</dd></div>
+                    </dl>
+                    <p class="accommodation-fee-note">Taxes and booking fees are trip-wide estimates, not per-room charges.
+                      The final itemized total is shown before payment.</p>
+                    <h4>Policies and included services</h4>
+                    <ul class="accommodation-policy-list">
+                      <li>Check-in: 3:00 PM; check-out: 11:00 AM.</li>
+                      <li>Includes breakfast, pool access, Wi-Fi, and airport transfer; no resort fee is listed.</li>
+                      <li>Cancellation and change terms are not specified in this sample listing. Confirm the property's
+                        terms before booking.</li>
+                    </ul>
+                  </div>
+                </details>
+                <label><input type="radio" name="lodging" value="merriton-bay" required> Select Merriton Bay Resort</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1564501049412-61c2a3083791.jpg"
+                alt="Modern island hotel room">
+              <div class="card-content">
+                <h3 class="card-title">Taniti City Hotel</h3>
+                <p class="card-description">Central hotel with reliable Wi-Fi and easy bus access. Breakfast and parking
+                  are included.</p>
+                <div class="card-meta"><span>Central Taniti City · 4.5/5 guest rating</span><span class="price">$155/night · $620/4 nights</span></div>
+                <p class="card-description"><strong>Included:</strong> Breakfast, Wi-Fi, parking. <strong>Fees:</strong> $0 resort fee.</p>
+                <span class="badge">Best location</span>
+                <details class="accommodation-details">
+                  <summary>Itemized pricing &amp; policies</summary>
+                  <div class="accommodation-details-content">
+                    <h4>Estimated price breakdown (USD)</h4>
+                    <dl class="accommodation-price-list">
+                      <div><dt>Room rate</dt><dd class="lodging-rate-description">$155/night × 4 nights × 1 room</dd></div>
+                      <div><dt>Room subtotal</dt><dd class="lodging-room-total">$620</dd></div>
+                      <div><dt>Resort fee</dt><dd>$0</dd></div>
+                      <div class="accommodation-subtotal"><dt>Stay subtotal</dt><dd class="lodging-stay-total">$620</dd></div>
+                      <div><dt>Local taxes (sample trip estimate)</dt><dd>$120</dd></div>
+                      <div><dt>Booking fee (sample trip estimate)</dt><dd>$32</dd></div>
+                    </dl>
+                    <p class="accommodation-fee-note">Taxes and booking fees are trip-wide estimates, not per-room charges.
+                      The final itemized total is shown before payment.</p>
+                    <h4>Policies and included services</h4>
+                    <ul class="accommodation-policy-list">
+                      <li>Check-in: 3:00 PM; check-out: 11:00 AM.</li>
+                      <li>Includes breakfast, Wi-Fi, and parking; no resort fee is listed.</li>
+                      <li>Cancellation and change terms are not specified in this sample listing. Confirm the property's
+                        terms before booking.</li>
+                    </ul>
+                  </div>
+                </details>
+                <label><input type="radio" name="lodging" value="taniti-city"> Select Taniti City Hotel</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1449158743715-0a90ebb6d2d8.jpg"
+                alt="Tropical vacation cottage">
+              <div class="card-content">
+                <h3 class="card-title">Rainforest Garden Bungalow</h3>
+                <p class="card-description">Private bungalow close to hiking trails. Includes kitchen, Wi-Fi, and
+                  outdoor patio.</p>
+                <div class="card-meta"><span>Volcano foothills · 4.7/5 guest rating</span><span class="price">$118/night · $497/4 nights incl. cleaning</span></div>
+                <p class="card-description"><strong>Included:</strong> Kitchen, Wi-Fi, outdoor patio. <strong>Fees:</strong> Cleaning fee $25/stay.</p>
+                <span class="badge">Lowest price</span>
+                <details class="accommodation-details">
+                  <summary>Itemized pricing &amp; policies</summary>
+                  <div class="accommodation-details-content">
+                    <h4>Estimated price breakdown (USD)</h4>
+                    <dl class="accommodation-price-list">
+                      <div><dt>Room rate</dt><dd class="lodging-rate-description">$118/night × 4 nights × 1 room</dd></div>
+                      <div><dt>Room subtotal</dt><dd class="lodging-room-total">$472</dd></div>
+                      <div><dt>Cleaning fee (per stay)</dt><dd>$25</dd></div>
+                      <div class="accommodation-subtotal"><dt>Stay subtotal</dt><dd class="lodging-stay-total">$497</dd></div>
+                      <div><dt>Local taxes (sample trip estimate)</dt><dd>$120</dd></div>
+                      <div><dt>Booking fee (sample trip estimate)</dt><dd>$32</dd></div>
+                    </dl>
+                    <p class="accommodation-fee-note">Taxes and booking fees are trip-wide estimates, not per-room charges.
+                      The final itemized total is shown before payment.</p>
+                    <h4>Policies and included services</h4>
+                    <ul class="accommodation-policy-list">
+                      <li>Check-in: 3:00 PM; check-out: 11:00 AM.</li>
+                      <li>Includes a kitchen, Wi-Fi, and outdoor patio. A $25 cleaning fee applies per stay.</li>
+                      <li>Cancellation and change terms are not specified in this sample listing. Confirm the property's
+                        terms before booking.</li>
+                    </ul>
+                  </div>
+                </details>
+                <label><input type="radio" name="lodging" value="rainforest-bungalow"> Select Rainforest
+                  Bungalow</label>
+              </div>
+            </article>
+          </div>
+        </fieldset>
+        <div class="action-buttons">
+          <a class="btn btn-outline" href="plan-trip.html">&larr; Back to trip details</a>
+          <button class="btn btn-primary" type="submit">Continue to activities &rarr;</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span>Taniti Island Tourism</span></p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="static/js/script.js"></script>
+</body>
+
+</html>

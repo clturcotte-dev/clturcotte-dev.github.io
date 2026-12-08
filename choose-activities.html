@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Taniti Island and plan your visit.">
+  <title>Choose activities | Taniti Island Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/choose-activities.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-brand" href="index.html" aria-label="Taniti Island Tourism home">
+        <span class="site-logo">Taniti Island</span>
+        <span class="site-tagline">Tourism</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="food-dining.html">Food & Dining</a></li>
+          <li><a href="lodging-guide.html">Lodging</a></li>
+          <li><a href="activities-guide.html">Activities</a></li>
+          <li><a href="transportation-guide.html">Transportation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <header class="section">
+      <p class="section-description">Step 3 of 8 &bull; Plan your visit</p>
+      <h1 class="section-title">Choose activities</h1>
+    </header>
+    <details class="filter-menu">
+      <summary class="btn btn-outline">Filter activities</summary>
+      <div class="filter-menu-panel">
+        <h2>Filter activities</h2>
+        <fieldset>
+          <legend>Activity type</legend>
+          <label><input type="checkbox"> Outdoor adventures</label>
+          <label><input type="checkbox"> Cultural experiences</label>
+          <label><input type="checkbox"> Food and entertainment</label>
+        </fieldset>
+        <label for="activity-duration-filter">Duration</label>
+        <select id="activity-duration-filter">
+          <option>Any duration</option>
+          <option>Under 2 hours</option>
+          <option>2-4 hours</option>
+          <option>Full day</option>
+        </select>
+        <label for="activity-price-filter">Price</label>
+        <select id="activity-price-filter">
+          <option>Any price</option>
+          <option>Free</option>
+          <option>Under $50</option>
+          <option>$50 or more</option>
+        </select>
+        <p class="filter-menu-note">Filter choices won't change results yet.</p>
+      </div>
+    </details>
+    <ol aria-label="Booking progress">
+      <li><a href="plan-trip.html">Plan your trip</a></li>
+      <li><a href="choose-lodging.html">Choose lodging</a></li>
+      <li aria-current="step">Choose activities</li>
+      <li><a href="choose-transportation.html">Island transportation</a></li>
+      <li><a href="choose-dining.html">Choose dining</a></li>
+      <li><a href="review-itinerary.html">Review itinerary</a></li>
+      <li><a href="traveler-payment.html">Traveler and payment</a></li>
+      <li>Booking confirmed</li>
+    </ol>
+    <section class="section" aria-labelledby="selection-heading">
+      <h2 class="section-title" id="selection-heading">Add activities</h2>
+      <p class="section-description">Activities are optional. Selecting more than one adds each listed price to your
+        total; a three-activity island package saves 10%.</p>
+      <form action="choose-transportation.html" method="get">
+        <fieldset>
+          <legend>Available activities</legend>
+          <div class="card-grid">
+            <article class="card">
+              <img class="card-image"
+                src="static/images/island-hero.jpg"
+                alt="Beach and clear blue water">
+              <div class="card-content">
+                <h3 class="card-title">Yellow Leaf Beach Day</h3>
+                <p class="card-description">A guided 4-hour beach day with snorkeling gear, lunch, and round-trip
+                  shuttle.</p>
+                <div class="card-meta"><span>4 hours · 4.9/5 rating</span><span class="price">$65/person · $130 for 2</span></div>
+                <p class="card-description"><strong>Included:</strong> Snorkeling gear, lunch, and round-trip shuttle.</p>
+                <label><input type="checkbox" name="activities" value="beach-day"> Select beach day</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1464822759023-fed622ff2c3b.jpg"
+                alt="Green volcanic mountain">
+              <div class="card-content">
+                <h3 class="card-title">Volcano &amp; Rainforest Tour</h3>
+                <p class="card-description">A full-day guided hike through rainforest trails with volcano overlooks and
+                  lunch.</p>
+                <div class="card-meta"><span>Full day · 4.8/5 rating</span><span class="price">$95/person · $190 for 2</span></div>
+                <p class="card-description"><strong>Included:</strong> Licensed guide, lunch, park entry, and transfers.</p>
+                <label><input type="checkbox" name="activities" value="volcano-tour"> Select volcano tour</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1476514525535-07fb3b4ae5f1.jpg"
+                alt="Island harbor and boats">
+              <div class="card-content">
+                <h3 class="card-title">Harbor Food &amp; Culture Walk</h3>
+                <p class="card-description">Visit local eateries and a craft market on a 3-hour walking tour with
+                  tastings included.</p>
+                <div class="card-meta"><span>3 hours · 4.7/5 rating</span><span class="price">$48/person · $96 for 2</span></div>
+                <p class="card-description"><strong>Included:</strong> Food tastings, guide, and craft-market entry.</p>
+                <label><input type="checkbox" name="activities" value="food-walk"> Select food &amp; culture
+                  walk</label>
+              </div>
+            </article>
+          </div>
+        </fieldset>
+        <p>Optional: Select one or more.</p>
+        <div class="action-buttons">
+          <a class="btn btn-outline" href="choose-lodging.html">&larr;Back to lodging</a>
+          <button class="btn btn-primary" type="submit">Continue to transportation &rarr;</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span>Taniti Island Tourism</span></p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="static/js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,528 @@
+/* Stylesheet for D479 UX Task - Taniti Island Prototype */
+
+:root {
+    /* Tropical Colors */
+    --primary: #087F8C;
+    --primary-light: #16A6A1;
+    --primary-dark: #075B65;
+    --secondary: #F4C66A;
+    --accent: #E98B55;
+    --background: #F6F3EA;
+    --surface: #FFFFFF;
+    --text-primary: #243B3B;
+    --text-secondary: #718080;
+    --border: #E3E8E5;
+
+    /* Typography */
+    --font-primary: 'Poppins', sans-serif;
+
+    /* Layout */
+    --container-width: 1200px;
+    --mobile-padding: 1rem;
+    --desktop-padding: 2rem;
+
+    /* Effects */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-pill: 50px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+    --shadow-md: 0 5px 18px rgba(0,0,0,.10);
+    --transition: all .25s ease;
+}
+
+/* Base Style Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-primary);
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-width: 320px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+form:not(.search-panel) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+form legend {
+    margin-bottom: .4rem;
+    font-weight: 600;
+}
+
+/* Main Layout */
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--mobile-padding);
+}
+
+.section { padding: 3rem 0; }
+
+.section-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+
+.section-description {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* Center island guide content and keep it comfortably inset on small screens. */
+.island-info-page {
+    max-width: 960px;
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
+}
+.island-info-page,
+.island-info-content {
+    color: var(--text-primary);
+}
+.island-info-page .section-description,
+.island-info-page .card-description,
+.island-info-content .section-description,
+.island-info-content .fact-card p {
+    color: var(--text-secondary);
+}
+.island-info-page .section-title,
+.island-info-page h3,
+.island-info-content .section-title,
+.island-info-content h3 {
+    color: var(--text-primary);
+}
+.island-info-page > .hero { color: var(--surface); }
+.island-info-page > .section:not(.page-navigation) {
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+.island-info-page > .section:not(.page-navigation) > ul {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.5rem;
+    padding-inline-start: 1.25rem;
+    text-align: left;
+}
+.island-info-page > .section > .card,
+.island-info-page > .section > .card-image {
+    width: 100%;
+    max-width: 640px;
+    margin: 1rem auto;
+}
+.island-info-page > .section > .card-image { border-radius: var(--radius-md); }
+.island-info-page > .btn {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto;
+}
+.island-info-page details {
+    max-width: 760px;
+    margin: .75rem auto;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+}
+.island-info-page details summary { font-weight: 600; cursor: pointer; }
+.island-info-page details p { margin-top: .75rem; }
+.island-info-content {
+    max-width: 760px;
+    text-align: center;
+}
+.island-info-content > .section-description { margin-inline: auto; }
+.island-info-content .button-links {
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+/* Header styles */
+.site-header {
+    position: relative;
+    z-index: 5;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-header .container {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.site-logo { font-size: 1.15rem; }
+.site-tagline {
+    font-size: .65rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.site-header nav { position: relative; }
+.nav-links { list-style: none; }
+.nav-links a { font-weight: 600; }
+.nav-links a:hover,
+.nav-links a[aria-current="page"] { color: var(--primary); }
+
+details ul li {
+    list-style: none;
+}
+
+/* Navigation */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 22px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+/* Mobile Dropdown Menu */
+.nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 1.5rem);
+    right: 0;
+    left: auto;
+    width: min(90vw, 320px);
+    padding: 1rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-md);
+    gap: 1rem;
+}
+
+.nav-links.active { display: flex; }
+
+/* Desktop Navigation */
+@media (min-width: 900px) {
+    .hamburger { display: none; }
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+        gap: 1.5rem;
+    }
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    padding: .85rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--secondary); color: var(--text-primary); }
+.btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+
+form .btn {
+    width: fit-content;
+    align-self: flex-start;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn-primary { margin-left: auto; }
+
+@media (max-width: 599px) {
+    .action-buttons {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .action-buttons .btn {
+        align-self: center;
+    }
+
+    .action-buttons .btn-primary { margin-left: 0; }
+}
+
+.filter-menu {
+    position: relative;
+    z-index: 4;
+    width: fit-content;
+    margin-bottom: 1rem;
+}
+
+.filter-menu summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.filter-menu summary::-webkit-details-marker { display: none; }
+.filter-menu summary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+
+.filter-menu-panel {
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    z-index: 1;
+    display: grid;
+    gap: .75rem;
+    width: min(22rem, calc(100vw - 2rem));
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.filter-menu-panel h2 { font-size: 1.1rem; }
+.filter-menu-panel fieldset { display: grid; gap: .4rem; }
+.filter-menu-panel legend { margin-bottom: .25rem; font-weight: 600; }
+
+.filter-menu-panel label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.filter-menu-panel select {
+    width: 100%;
+    padding: .6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+}
+
+.filter-menu-note {
+    color: var(--text-secondary);
+    font-size: .8rem;
+}
+
+.button-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    list-style: none;
+}
+
+.button-links a {
+    display: block;
+    padding: 1rem .75rem;
+    text-align: center;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+    color: var(--primary-dark);
+    transition: var(--transition);
+}
+
+.button-links a:hover { background: var(--primary); color: white; }
+
+.page-navigation-content {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.page-navigation .button-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.page-navigation .button-links li {
+    flex: 0 1 11rem;
+}
+
+@media (max-width: 599px) {
+    .page-navigation .button-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
+    }
+}
+
+/* Card metadata */
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: .85rem;
+}
+
+.price { color: var(--primary); font-weight: 700; }
+
+/* Badges / Tags */
+.badge {
+    display: inline-block;
+    padding: .3rem .7rem;
+    border-radius: var(--radius-pill);
+    font-size: .75rem;
+    font-weight: 600;
+    background: rgba(22,166,161,.12);
+    color: var(--primary-dark);
+}
+
+.badge-featured { background: rgba(244,198,106,.3); color: #795512; }
+
+/* Booking progress */
+main > ol[aria-label="Booking progress"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+}
+main > ol[aria-label="Booking progress"] li {
+    padding: .55rem .7rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: .78rem;
+}
+main > ol[aria-label="Booking progress"] li[aria-current="step"] {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+}
+main > ol[aria-label="Booking progress"] a { text-decoration: underline; }
+
+.budget-status,
+.price-summary {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+}
+.price-summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: .35rem 0;
+}
+.price-summary .price-total {
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border);
+    font-size: 1.1rem;
+}
+.budget-status { margin-top: 1rem; border-left: 4px solid var(--secondary); }
+
+@media (min-width: 700px) {
+    main > ol[aria-label="Booking progress"] {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
+
+/* User Profile / Account */
+.profile-panel { background: var(--surface); padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.profile-avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; }
+
+/* Footer */
+.footer {
+    background: var(--text-primary);
+    color: white;
+    padding: 3rem 1rem;
+    margin-top: 3rem;
+}
+
+.footer-links { display: flex; flex-direction: column; gap: .75rem; list-style: none; }
+.footer a { color: rgba(255,255,255,.8); }
+.footer a:hover { color: var(--secondary); }
+.footer .container { display: flex; flex-direction: column; gap: 1.25rem; }
+
+/* Tablet Layout */
+@media (min-width: 600px) {
+    .container { padding: 0 1.5rem; }
+    .footer-links { flex-direction: row; flex-wrap: wrap; }
+    .button-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Desktop Layout */
+@media (min-width: 900px) {
+    .container { padding: 0 var(--desktop-padding); }
+    .nav-links { display: flex; }
+    .section { padding: 4rem 0; }
+    .footer .container { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+/* Accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
