@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose dining experiences for your Taniti Island trip.">
+  <title>Choose dining | Taniti Island Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/choose-dining.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-brand" href="index.html" aria-label="Taniti Island Tourism home">
+        <span class="site-logo">Taniti Island</span>
+        <span class="site-tagline">Tourism</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false"
+          aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="food-dining.html">Food &amp; Dining</a></li>
+          <li><a href="lodging-guide.html">Lodging</a></li>
+          <li><a href="activities-guide.html">Activities</a></li>
+          <li><a href="transportation-guide.html">Transportation</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <header class="section">
+      <p class="section-description">Step 5 of 8 &bull; Plan your visit</p>
+      <h1 class="section-title">Choose dining</h1>
+    </header>
+    <ol aria-label="Booking progress">
+      <li><a href="plan-trip.html">Plan your trip</a></li>
+      <li><a href="choose-lodging.html">Choose lodging</a></li>
+      <li><a href="choose-activities.html">Choose activities</a></li>
+      <li><a href="choose-transportation.html">Island transportation</a></li>
+      <li aria-current="step">Choose dining</li>
+      <li><a href="review-itinerary.html">Review itinerary</a></li>
+      <li><a href="traveler-payment.html">Traveler and payment</a></li>
+      <li>Booking confirmed</li>
+    </ol>
+    <section class="section" aria-labelledby="dining-heading">
+      <h2 class="section-title" id="dining-heading">Taste Taniti</h2>
+      <p class="section-description">Add optional dining experiences to your trip. Each selection is one meal per
+        traveler; prices are estimates per person and will be included in your trip total.</p>
+      <form action="review-itinerary.html" method="get" data-dining-form>
+        <fieldset>
+          <legend>Available dining experiences</legend>
+          <div class="card-grid">
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1516211697506-8360dbcfe9a4.jpg"
+                alt="Fresh seafood served at a waterfront restaurant">
+              <div class="card-content">
+                <h3 class="card-title">Harbor Seafood Supper</h3>
+                <p class="card-description">Enjoy fresh-caught fish with rice and local sides at a relaxed waterfront
+                  table.</p>
+                <div class="card-meta"><span>Local seafood</span><span class="price">$42/person</span></div>
+                <label><input type="checkbox" name="dining" value="seafood-supper"> Add seafood supper</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1552566626-52f8b828add9.jpg"
+                alt="Colorful dishes served in a welcoming restaurant">
+              <div class="card-content">
+                <h3 class="card-title">Merriton Pan-Asian Tasting</h3>
+                <p class="card-description">Sample island-inspired Asian favorites from the restaurants around
+                  Merriton Bay.</p>
+                <div class="card-meta"><span>Pan-Asian favorites</span><span class="price">$36/person</span></div>
+                <label><input type="checkbox" name="dining" value="pan-asian-tasting"> Add Pan-Asian tasting</label>
+              </div>
+            </article>
+            <article class="card">
+              <img class="card-image"
+                src="static/images/photo-1547592180-85f173990554.jpg"
+                alt="A colorful meal made with fresh vegetables">
+              <div class="card-content">
+                <h3 class="card-title">Taniti Home-Style Plate</h3>
+                <p class="card-description">A hearty local meal featuring seasonal produce and familiar island
+                  flavors.</p>
+                <div class="card-meta"><span>Local favorites</span><span class="price">$28/person</span></div>
+                <label><input type="checkbox" name="dining" value="island-home-style"> Add home-style plate</label>
+              </div>
+            </article>
+          </div>
+        </fieldset>
+        <p>Dining is optional. Select any experiences you'd like to include.</p>
+        <div class="action-buttons">
+          <a class="btn btn-outline" href="choose-transportation.html">&larr; Back to transportation</a>
+          <button class="btn btn-primary" type="submit">Review itinerary &rarr;</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span>Taniti Island Tourism</span></p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="static/js/script.js"></script>
+</body>
+
+</html>

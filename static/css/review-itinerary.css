@@ -29,6 +29,8 @@
     object-fit: cover;
 }
 
+.action-buttons { margin-top: 1rem; }
+
 @media (max-width: 599px) {
     .itinerary-item { flex-direction: column; }
     .itinerary-item > div:last-child { align-items: flex-start; }

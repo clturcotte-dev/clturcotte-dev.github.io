@@ -17,6 +17,7 @@ const defaults = {
     budget: 2000,
     lodging: "merriton-bay",
     activities: ["beach-day", "food-walk"],
+    dining: [],
     transportation: "bicycle"
 };
 
@@ -30,6 +31,12 @@ const activityCatalog = {
     "beach-day": { name: "Yellow Leaf Beach Day", price: 65, duration: "4 hours", rating: "4.9/5", included: "Snorkeling gear, lunch, shuttle" },
     "volcano-tour": { name: "Volcano & Rainforest Tour", price: 95, duration: "Full day", rating: "4.8/5", included: "Guide, lunch, park transfers" },
     "food-walk": { name: "Harbor Food & Culture Walk", price: 48, duration: "3 hours", rating: "4.7/5", included: "Food tastings, guide, market entry" }
+};
+
+const diningCatalog = {
+    "seafood-supper": { name: "Harbor Seafood Supper", price: 42, detail: "Fresh-caught fish, rice, and local sides" },
+    "pan-asian-tasting": { name: "Merriton Pan-Asian Tasting", price: 36, detail: "A sampler of island-inspired Asian favorites" },
+    "island-home-style": { name: "Taniti Home-Style Plate", price: 28, detail: "A relaxed local meal with seasonal produce" }
 };
 
 const transportationCatalog = {
@@ -50,6 +57,8 @@ function loadTrip() {
     params.forEach((value, key) => {
         if (key === "activities") {
             trip.activities = params.getAll("activities");
+        } else if (key === "dining") {
+            trip.dining = params.getAll("dining");
         } else if (key === "lodging" || key === "transportation") {
             trip[key] = value;
         } else if (key === "budget" || key === "travelers" || key === "rooms") {
@@ -62,6 +71,7 @@ function loadTrip() {
     });
 
     if (!trip.activities) trip.activities = [];
+    if (!trip.dining) trip.dining = [];
     trip.travelers = Number(trip.travelers) || 2;
     trip.rooms = Number(trip.rooms) || 1;
     trip.budget = Number(trip.budget) || 0;
@@ -85,6 +95,9 @@ function estimate(trip) {
     let activityTotal = activityItems.reduce((sum, item) => sum + item.price * trip.travelers, 0);
     if (activityItems.length === 3) activityTotal *= 0.9;
 
+    const diningItems = (trip.dining || []).map(key => diningCatalog[key]).filter(Boolean);
+    const diningTotal = diningItems.reduce((sum, item) => sum + item.price * trip.travelers, 0);
+
     const transport = transportationCatalog[trip.transportation] || transportationCatalog["bicycle"];
     const transportTotal = transport.tripFixed ? transport.daily : transport.daily * nights;
     const cleaningFee = lodgingCatalog["rainforest-bungalow"] === lodging ? 25 : 0;
@@ -93,9 +106,10 @@ function estimate(trip) {
         nights,
         lodgingTotal,
         activityTotal,
+        diningTotal,
         transportTotal,
         fees,
-        total: Math.round(lodgingTotal + activityTotal + transportTotal + fees)
+        total: Math.round(lodgingTotal + activityTotal + diningTotal + transportTotal + fees)
     };
 }
 
@@ -189,7 +203,7 @@ if (activityForm) {
     update();
 }
 
-const transportationForm = document.querySelector('form[action="review-itinerary.html"]');
+const transportationForm = document.querySelector('form[action="choose-dining.html"]');
 if (transportationForm) {
     transportationForm.querySelectorAll('input[name="transportation"]').forEach(input => {
         if (input.value === trip.transportation) input.checked = true;
@@ -220,6 +234,37 @@ if (transportationForm) {
     };
     transportationForm.addEventListener("change", update);
     transportationForm.addEventListener("submit", update);
+    updateCardPrices();
+    update();
+}
+
+const diningForm = document.querySelector('form[action="review-itinerary.html"][data-dining-form]');
+if (diningForm) {
+    diningForm.querySelectorAll('input[name="dining"]').forEach(input => {
+        input.checked = trip.dining.includes(input.value);
+    });
+    const updateCardPrices = () => {
+        diningForm.querySelectorAll('input[name="dining"]').forEach(input => {
+            const dining = diningCatalog[input.value];
+            if (!dining) return;
+            const price = input.closest(".card")?.querySelector(".price");
+            if (price) {
+                price.textContent = `${currency(dining.price)}/person · ${currency(dining.price * trip.travelers)} for ${trip.travelers}`;
+            }
+        });
+    };
+    const estimateBox = document.createElement("p");
+    estimateBox.className = "budget-status";
+    diningForm.append(estimateBox);
+    const update = () => {
+        trip.dining = [...diningForm.querySelectorAll('input[name="dining"]:checked')].map(input => input.value);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trip));
+        const live = estimate(trip);
+        estimateBox.textContent = `Est. dining for ${trip.travelers}: ${currency(live.diningTotal)} · Estimated trip total: ${currency(live.total)}`;
+    };
+    diningForm.addEventListener("change", update);
+    diningForm.addEventListener("submit", update);
+    diningForm.addEventListener("change", updateCardPrices);
     updateCardPrices();
     update();
 }
@@ -307,16 +352,31 @@ if (reviewPage) {
         transportText.querySelector("strong").textContent = currency(costs.transportTotal);
     }
 
+    const diningText = reviewPage.querySelector(".itinerary-item:nth-of-type(4)");
+    const diningItems = (trip.dining || []).map(key => diningCatalog[key]).filter(Boolean);
+    if (diningText) {
+        diningText.querySelector("h3").textContent = diningItems.length ? "Dining" : "No dining selected";
+        const paragraphs = diningText.querySelectorAll("p");
+        paragraphs.forEach(paragraph => paragraph.remove());
+        diningItems.forEach(item => {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = `${item.name} · ${trip.travelers} travelers · ${currency(item.price)}/person · ${item.detail}`;
+            diningText.querySelector("div").append(paragraph);
+        });
+        diningText.querySelector("strong").textContent = currency(costs.diningTotal);
+    }
+
     const summary = reviewPage.querySelector(".price-summary");
     if (summary) {
         const rows = summary.querySelectorAll("p");
         if (rows[0]) rows[0].innerHTML = `<span>Lodging</span><strong>${currency(costs.lodgingTotal)}</strong>`;
         if (rows[1]) rows[1].innerHTML = `<span>Activities</span><strong>${currency(costs.activityTotal)}</strong>`;
         if (rows[2]) rows[2].innerHTML = `<span>Transportation</span><strong>${currency(costs.transportTotal)}</strong>`;
-        if (rows[3]) rows[3].innerHTML = `<span>Local taxes</span><strong>$120</strong>`;
-        if (rows[4]) rows[4].innerHTML = `<span>Booking fee</span><strong>$32</strong>`;
-        if (rows[5]) rows[5].innerHTML = `<span>Accommodation cleaning fee</span><strong>${currency(trip.lodging === "rainforest-bungalow" ? 25 : 0)}</strong>`;
-        if (rows[6]) rows[6].innerHTML = `<span>Estimated total</span><strong>${currency(costs.total)}</strong>`;
+        if (rows[3]) rows[3].innerHTML = `<span>Dining</span><strong>${currency(costs.diningTotal)}</strong>`;
+        if (rows[4]) rows[4].innerHTML = `<span>Local taxes</span><strong>$120</strong>`;
+        if (rows[5]) rows[5].innerHTML = `<span>Booking fee</span><strong>$32</strong>`;
+        if (rows[6]) rows[6].innerHTML = `<span>Accommodation cleaning fee</span><strong>${currency(trip.lodging === "rainforest-bungalow" ? 25 : 0)}</strong>`;
+        if (rows[7]) rows[7].innerHTML = `<span>Estimated total</span><strong>${currency(costs.total)}</strong>`;
     }
 
     const budgetStatus = reviewPage.querySelector(".budget-status");
@@ -344,11 +404,12 @@ if (paymentForm) {
         if (rows[1]) rows[1].innerHTML = `<span>Activities — ${trip.travelers} travelers</span><strong>${currency(costs.activityTotal)}</strong>`;
         const transport = transportationCatalog[trip.transportation] || transportationCatalog["bicycle"];
         if (rows[2]) rows[2].innerHTML = `<span>${transport.name}${transport.tripFixed ? " — estimated trip total" : ` — ${costs.nights} days`}</span><strong>${currency(costs.transportTotal)}</strong>`;
-        if (rows[3]) rows[3].innerHTML = `<span>Local taxes</span><strong>$120</strong>`;
+        if (rows[3]) rows[3].innerHTML = `<span>Dining — ${trip.travelers} travelers</span><strong>${currency(costs.diningTotal)}</strong>`;
+        if (rows[4]) rows[4].innerHTML = `<span>Local taxes</span><strong>$120</strong>`;
         const cleaningFee = trip.lodging === "rainforest-bungalow" ? 25 : 0;
-        if (rows[4]) rows[4].innerHTML = `<span>Booking fee</span><strong>$32</strong>`;
-        if (rows[5]) rows[5].innerHTML = `<span>Accommodation cleaning fee</span><strong>${currency(cleaningFee)}</strong>`;
-        if (rows[6]) rows[6].innerHTML = `<span>Total due today</span><strong>${currency(costs.total)}</strong>`;
+        if (rows[5]) rows[5].innerHTML = `<span>Booking fee</span><strong>$32</strong>`;
+        if (rows[6]) rows[6].innerHTML = `<span>Accommodation cleaning fee</span><strong>${currency(cleaningFee)}</strong>`;
+        if (rows[7]) rows[7].innerHTML = `<span>Total due today</span><strong>${currency(costs.total)}</strong>`;
     }
 }
 
@@ -357,6 +418,7 @@ if (confirmationSummary) {
     const lodging = lodgingCatalog[trip.lodging] || lodgingCatalog["merriton-bay"];
     const transport = transportationCatalog[trip.transportation] || transportationCatalog["bicycle"];
     const activities = (trip.activities || []).map(key => activityCatalog[key]).filter(Boolean);
+    const dining = (trip.dining || []).map(key => diningCatalog[key]).filter(Boolean);
     const dateRows = confirmationSummary.querySelectorAll("p");
     if (dateRows[0]) {
         dateRows[0].innerHTML =
@@ -374,7 +436,12 @@ if (confirmationSummary) {
         dateRows[3].textContent = `${transport.name} · ${costs.nights} days · ${currency(costs.transportTotal)}`;
     }
     if (dateRows[4]) {
-        dateRows[4].innerHTML = `<strong>Total paid:</strong> ${currency(costs.total)} USD`;
+        dateRows[4].textContent = dining.length
+            ? `${dining.map(item => item.name).join(" + ")} · ${currency(costs.diningTotal)}`
+            : `No dining selected · ${currency(costs.diningTotal)}`;
+    }
+    if (dateRows[5]) {
+        dateRows[5].innerHTML = `<strong>Total paid:</strong> ${currency(costs.total)} USD`;
     }
 }
 
@@ -383,6 +450,7 @@ if (detailedItinerary) {
     const lodging = lodgingCatalog[trip.lodging] || lodgingCatalog["merriton-bay"];
     const transport = transportationCatalog[trip.transportation] || transportationCatalog["bicycle"];
     const activities = (trip.activities || []).map(key => activityCatalog[key]).filter(Boolean);
+    const dining = (trip.dining || []).map(key => diningCatalog[key]).filter(Boolean);
     const overviewRows = detailedItinerary.querySelectorAll("p");
     if (overviewRows[0]) overviewRows[0].innerHTML = `<strong>${trip.arrival}–${trip.departure}</strong>`;
     if (overviewRows[1]) overviewRows[1].textContent = `${trip.travelers} travelers · ${trip.rooms} room${trip.rooms === 1 ? "" : "s"} · ${costs.nights} nights`;
@@ -426,6 +494,22 @@ if (detailedItinerary) {
             if (paragraphs[1]) paragraphs[1].innerHTML = `<strong>Dates:</strong> ${trip.arrival}–${trip.departure}`;
             if (paragraphs[2]) paragraphs[2].innerHTML = `<strong>Cost:</strong> ${currency(costs.transportTotal)} · ${transport.detail}`;
             if (paragraphs[3]) paragraphs[3].textContent = "Cruise port: arrive at Yellow Leaf Bay; allow time to reach Merriton Bay.";
+        }
+    }
+
+    const diningSection = document.querySelector('[aria-labelledby="dining-confirmation"]');
+    if (diningSection) {
+        diningSection.querySelectorAll("article").forEach(article => article.remove());
+        if (dining.length) {
+            dining.forEach(item => {
+                const article = document.createElement("article");
+                article.innerHTML = `<h3>${item.name}</h3><p><strong>Reservation:</strong> Dining experience for ${trip.travelers}</p><p><strong>Meal:</strong> ${item.detail}</p><p><strong>Cost:</strong> ${currency(item.price * trip.travelers)} for ${trip.travelers} travelers</p>`;
+                diningSection.append(article);
+            });
+        } else {
+            const article = document.createElement("article");
+            article.innerHTML = "<h3>No dining selected</h3><p>No dining reservations were added to this trip.</p>";
+            diningSection.append(article);
         }
     }
 
