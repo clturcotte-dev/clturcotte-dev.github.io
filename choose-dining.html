@@ -40,6 +40,26 @@
       <p class="section-description">Step 5 of 8 &bull; Plan your visit</p>
       <h1 class="section-title">Choose dining</h1>
     </header>
+    <details class="filter-menu">
+      <summary class="btn btn-outline">Filter dining</summary>
+      <div class="filter-menu-panel">
+        <h2>Filter dining</h2>
+        <fieldset>
+          <legend>Cuisine type</legend>
+          <label><input type="checkbox"> Local cuisine</label>
+          <label><input type="checkbox"> Seafood</label>
+          <label><input type="checkbox"> Pan-Asian</label>
+        </fieldset>
+        <label for="dining-price-filter">Price per person</label>
+        <select id="dining-price-filter">
+          <option>Any price</option>
+          <option>Under $30</option>
+          <option>$30-$40</option>
+          <option>Over $40</option>
+        </select>
+        <p class="filter-menu-note">Filter choices won't change results yet.</p>
+      </div>
+    </details>
     <ol aria-label="Booking progress">
       <li><a href="plan-trip.html">Plan your trip</a></li>
       <li><a href="choose-lodging.html">Choose lodging</a></li>
